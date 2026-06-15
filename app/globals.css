@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────────────────
+   MENTORIA HUB — DESIGN SYSTEM
+   Геймифицированная EdTech-платформа. Тёмная/светлая тема на CSS-переменных.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ─── THEME: DARK (default) ─────────────────────────────────────────────── */
+.theme-dark,
+:root {
+  --bg-app: #0a0a12;
+  --bg-surface: #14141f;
+  --bg-surface2: #0f0f18;
+  --bg-elevated: #1c1c2b;
+  --text-main: #f5f5fa;
+  --text-sub: #a1a1b5;
+  --text-muted: #6b6b80;
+  --border: rgba(124, 110, 245, 0.16);
+  --border-mid: rgba(63, 63, 80, 0.5);
+  --glass-bg: rgba(20, 20, 31, 0.85);
+
+  --accent: #7c6ef5;
+  --accent-2: #a78bfa;
+  --accent-fg: #ffffff;
+  --accent-glow: rgba(124, 110, 245, 0.35);
+
+  --xp: #fbbf24;
+  --xp-track: rgba(251, 191, 36, 0.15);
+
+  --scrollbar-track: #14141f;
+  --scrollbar-thumb: #2a2a3d;
+
+  /* status */
+  --s-red-bg: rgba(239, 68, 68, 0.12);
+  --s-red-text: #f87171;
+  --s-red-border: rgba(239, 68, 68, 0.35);
+  --s-amber-bg: rgba(245, 158, 11, 0.12);
+  --s-amber-text: #fbbf24;
+  --s-amber-border: rgba(245, 158, 11, 0.35);
+  --s-green-bg: rgba(16, 185, 129, 0.12);
+  --s-green-text: #34d399;
+  --s-green-border: rgba(16, 185, 129, 0.35);
+  --s-blue-bg: rgba(124, 110, 245, 0.14);
+  --s-blue-text: #a78bfa;
+  --s-blue-border: rgba(124, 110, 245, 0.4);
+  --s-gray-bg: rgba(107, 114, 128, 0.12);
+  --s-gray-text: #d1d5db;
+  --s-gray-border: rgba(107, 114, 128, 0.35);
+}
+
+/* ─── THEME: LIGHT ──────────────────────────────────────────────────────── */
+.theme-light {
+  --bg-app: #f5f6fb;
+  --bg-surface: #ffffff;
+  --bg-surface2: #f8f9fd;
+  --bg-elevated: #ffffff;
+  --text-main: #14141f;
+  --text-sub: #4b4b63;
+  --text-muted: #8a8aa0;
+  --border: rgba(124, 110, 245, 0.18);
+  --border-mid: rgba(226, 226, 240, 0.9);
+  --glass-bg: rgba(255, 255, 255, 0.9);
+
+  --accent: #6d5dee;
+  --accent-2: #8b5cf6;
+  --accent-fg: #ffffff;
+  --accent-glow: rgba(109, 93, 238, 0.25);
+
+  --xp: #d97706;
+  --xp-track: rgba(217, 119, 6, 0.14);
+
+  --scrollbar-track: #e7e7f0;
+  --scrollbar-thumb: #cdcde0;
+
+  --s-red-bg: rgba(239, 68, 68, 0.1);
+  --s-red-text: #dc2626;
+  --s-red-border: rgba(239, 68, 68, 0.3);
+  --s-amber-bg: rgba(245, 158, 11, 0.12);
+  --s-amber-text: #b45309;
+  --s-amber-border: rgba(245, 158, 11, 0.35);
+  --s-green-bg: rgba(16, 185, 129, 0.12);
+  --s-green-text: #059669;
+  --s-green-border: rgba(16, 185, 129, 0.3);
+  --s-blue-bg: rgba(109, 93, 238, 0.1);
+  --s-blue-text: #5b4bd6;
+  --s-blue-border: rgba(109, 93, 238, 0.3);
+  --s-gray-bg: rgba(107, 114, 128, 0.1);
+  --s-gray-text: #4b5563;
+  --s-gray-border: rgba(107, 114, 128, 0.3);
+}
+
+/* ─── BASE ──────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 250ms;
+  transition-timing-function: ease;
+}
+
+.progress-bar,
+.xp-fill,
+.fade-in,
+.slide-up,
+.pop-in {
+  transition: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  overscroll-behavior-y: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 6px;
+}
+
+/* ─── UTILITIES ─────────────────────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-mid);
+  border-radius: 1rem;
+}
+
+.card-hover {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--accent-glow);
+}
+
+.glow-accent {
+  box-shadow: 0 0 28px var(--accent-glow);
+}
+
+.accent-gradient {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── BUTTONS ───────────────────────────────────────────────────────────── */
+.btn {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1.1rem;
+  border-radius: 0.65rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.16s ease;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-fg);
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+.btn-ghost {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-mid);
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent-2);
+}
+
+/* ─── BADGES ────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.badge-blue { background: var(--s-blue-bg); color: var(--s-blue-text); border-color: var(--s-blue-border); }
+.badge-green { background: var(--s-green-bg); color: var(--s-green-text); border-color: var(--s-green-border); }
+.badge-amber { background: var(--s-amber-bg); color: var(--s-amber-text); border-color: var(--s-amber-border); }
+.badge-red { background: var(--s-red-bg); color: var(--s-red-text); border-color: var(--s-red-border); }
+.badge-gray { background: var(--s-gray-bg); color: var(--s-gray-text); border-color: var(--s-gray-border); }
+
+/* ─── PROGRESS & XP ─────────────────────────────────────────────────────── */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--border-mid);
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.xp-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--xp-track);
+  overflow: hidden;
+}
+.xp-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── NAV ───────────────────────────────────────────────────────────────── */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.6rem;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+.nav-item:hover {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+.nav-item.active {
+  background: var(--s-blue-bg);
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+/* ─── ANIMATIONS ────────────────────────────────────────────────────────── */
+.fade-in { animation: fadeIn 0.35s ease both; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.slide-up { animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pop-in { animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+.pulse-glow { animation: pulseGlow 2.4s ease-in-out infinite; }
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 16px var(--accent-glow); }
+  50% { box-shadow: 0 0 30px var(--accent-glow); }
+}
+.float { animation: float 4s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
